@@ -1,0 +1,654 @@
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+:root {
+    --background: #08110d;
+    --surface: #101b14;
+    --green: #a4b98a;
+    --text: #f2f0e8;
+    --muted: #a6afa3;
+    --gold: #c9ad70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.navbar {
+    height: 82px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8, 17, 13, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 32px;
+}
+
+.navbar nav a {
+    color: #c4c9c0;
+    font-size: 13px;
+    transition: color .3s;
+}
+
+.navbar nav a:hover {
+    color: var(--green);
+}
+
+.nav-button {
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 11px 22px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.hero {
+    min-height: 680px;
+    height: calc(100vh - 82px);
+    max-height: 850px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    background-image: url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=2000');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4,12,8,.93), rgba(4,12,8,.48), rgba(4,12,8,.12));
+}
+
+.hero-content {
+    position: relative;
+    max-width: 680px;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 8vw, 105px);
+    line-height: 1.04;
+    font-weight: 500;
+}
+
+.hero h1 span,
+.section h2 span {
+    color: var(--green);
+}
+
+.hero-description {
+    color: #d0d4cc;
+    max-width: 480px;
+    line-height: 1.9;
+    margin: 25px 0 35px;
+    font-size: 15px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--green);
+    color: #101a12;
+    padding: 17px 25px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: background .3s;
+}
+
+.hero-button:hover {
+    background: #c5d4b1;
+}
+
+.hero-button span {
+    margin-left: 18px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 10%;
+    right: 10%;
+    display: flex;
+    justify-content: space-between;
+    color: #d2d6ce;
+    font-size: 10px;
+    letter-spacing: 2px;
+    z-index: 1;
+}
+
+.section {
+    padding: 110px 10%;
+}
+
+.intro {
+    text-align: center;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.section h2,
+.parks-section h2,
+.conservation h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.intro > p:last-child,
+.parks-section > p:not(.eyebrow),
+.conservation > p:not(.eyebrow) {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 25px auto 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.wildlife-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.animal-card {
+    background: var(--surface);
+    border: 1px solid rgba(164,185,138,.12);
+    transition: transform .3s, border-color .3s;
+}
+
+.animal-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--green);
+}
+
+.animal-image {
+    height: 290px;
+    background-size: cover;
+    background-position: center;
+}
+
+.leopard {
+    background-image: url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=900');
+}
+
+.elephant {
+    background-image: url('https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=900');
+}
+
+.bear {
+    background-image: url('https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=900');
+}
+
+.animal-info {
+    padding: 25px;
+}
+
+.animal-info span,
+
+/* NATIONAL PARK PHOTO CARDS */
+
+.park-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.park-item {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface);
+    padding: 0;
+    transition: transform 0.3s ease;
+}
+
+.park-item:hover {
+    transform: translateY(-8px);
+}
+
+.park-image {
+    width: 100%;
+    height: 260px;
+    background-size: cover;
+    background-position: center;
+}
+
+.park-info {
+    padding: 25px;
+}
+
+.park-info h3 {
+    margin-top: 12px;
+}
+
+/* NATIONAL PARK IMAGES */
+
+.yala-image {
+    background-image: url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1000');
+}
+
+.wilpattu-image {
+    background-image: url('https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1000');
+}
+
+.udawalawe-image {
+    background-image: url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=1000');
+}
+
+
+@media (max-width: 768px) {
+    .park-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.parks-section {
+    background: #101b14;
+}
+
+.park-list {
+    margin-top: 55px;
+    border-top: 1px solid rgba(164,185,138,.2);
+}
+
+.park-item {
+    display: grid;
+    grid-template-columns: 70px 1fr 1fr;
+    align-items: center;
+    padding: 28px 10px;
+    border-bottom: 1px solid rgba(164,185,138,.2);
+}
+
+.park-item h3 {
+    margin: 0;
+}
+
+.conservation {
+    text-align: center;
+}
+
+.conservation > p:not(.eyebrow) {
+    margin-bottom: 35px;
+}
+
+footer {
+    padding: 40px 10%;
+    background: #050b07;
+    text-align: center;
+}
+
+footer > p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+footer .copyright {
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+@media (max-width: 850px) {
+    .navbar {
+        padding: 20px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .wildlife-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section {
+        padding: 80px 6%;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero {
+        min-height: 650px;
+        padding: 0 7%;
+    }
+
+    .hero-bottom {
+        left: 7%;
+        right: 7%;
+        font-size: 8px;
+    }
+
+    .wildlife-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .animal-image {
+        height: 260px;
+    }
+
+    .park-item {
+        grid-template-columns: 35px 1fr;
+        gap: 10px;
+    }
+
+    .park-item p {
+        grid-column: 2;
+    }
+
+    .nav-button {
+        padding: 9px 13px;
+    }
+}
+
+/* Additional wildlife species */
+
+.langur {
+    background-image: url('https://images.unsplash.com/photo-1516934024742-b461fba47600?w=900');
+}
+
+.junglefowl {
+    background-image: url('https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?w=900');
+}
+
+
+.crocodile {
+    background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?w=900');
+    background-size: cover;
+    background-position: center;
+}
+
+
+.animal-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: color .3s;
+}
+
+.animal-link:hover {
+    color: var(--gold);
+}
+
+
+/* PARK IMAGE HOVER EFFECT */
+
+.park-image {
+    transition: transform 0.6s ease;
+}
+
+.park-item:hover .park-image {
+    transform: scale(1.06);
+}
+
+/* CONSERVATION SECTION */
+
+.conservation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+.conservation-image {
+    min-height: 480px;
+    background-image: url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=1200');
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+}
+
+.conservation-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.conservation-content h2 span {
+    color: var(--green);
+}
+
+.conservation-content > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .conservation {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .conservation-image {
+        min-height: 300px;
+    }
+}
+
+/* MOBILE NAVIGATION */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    color: var(--text);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        position: sticky;
+        top: 0;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        background: #08110d;
+        flex-direction: column;
+        padding: 25px 8%;
+        gap: 22px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .menu-toggle:checked ~ nav {
+        display: flex;
+    }
+
+    .navbar .nav-button {
+        display: none;
+    }
+}
+
+/* SCROLL REVEAL ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* PREMIUM FOOTER */
+
+.site-footer {
+    background: #050b08;
+    padding: 75px 8% 25px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 60px;
+    padding-bottom: 55px;
+}
+
+.footer-brand .logo {
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-brand > p:first-of-type {
+    color: var(--green);
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.footer-description,
+.footer-message p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 320px;
+    margin-top: 18px;
+}
+
+.footer-links,
+.footer-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.footer-links h3,
+.footer-message h3 {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.footer-links a,
+.footer-bottom a {
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+    color: var(--green);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.copyright {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
