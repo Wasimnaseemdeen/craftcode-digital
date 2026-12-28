@@ -1,1 +1,620 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabFlow | Cab Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h2>CabFlow</h2>
+                    <span>MANAGEMENT SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+              <a href="#" class="nav-link active" id="dashboardNav">▦ <span>Dashboard</span></a>
+                <a href="#" class="nav-link">▤ <span>Bookings</span></a>
+                <a href="#" class="nav-link" id="driversNav">♙ <span>Drivers</span></a>
+               <a href="#" class="nav-link" id="vehiclesNav">▣ <span>Vehicles</span></a>
+                <a href="#" class="nav-link" id="customersNav">♧ <span>Customers</span></a>
+                <a href="#" class="nav-link" id="reportsNav">▥ <span>Reports</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>System Manager</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome-text">Welcome back, Administrator</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="system-status">● System Online</span>
+                    <div class="profile-avatar">A</div>
+                </div>
+            </header>
+
+<!-- DRIVERS MANAGEMENT PAGE -->
+<section class="management-page" id="driversSection" hidden>
+
+    <div class="page-heading">
+        <div>
+            <p class="welcome-text">CABFLOW MANAGEMENT</p>
+            <h1>Drivers</h1>
+            <p>Manage your drivers and monitor their availability.</p>
+        </div>
+        <button class="primary-btn" id="addDriverBtn">+ Add Driver</button>
+    </div>
+
+    <div class="management-stats">
+        <div class="stat-card">
+            <span>Total Drivers</span>
+            <h2 id="driverTotal">0</h2>
+        </div>
+        <div class="stat-card">
+            <span>Available Drivers</span>
+            <h2 id="driverAvailable">0</h2>
+        </div>
+        <div class="stat-card">
+            <span>On Trip</span>
+            <h2 id="driverOnTrip">0</h2>
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <div class="panel-header">
+            <div>
+                <h2>Driver Directory</h2>
+                <p>View and manage registered drivers.</p>
+            </div>
+            <input type="search" id="driverSearch" placeholder="Search drivers...">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DRIVER</th>
+                        <th>PHONE</th>
+                        <th>LICENCE NUMBER</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="driversTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- CUSTOMERS MANAGEMENT PAGE -->
+<section class="management-page" id="customersSection" hidden>
+
+    <div class="page-heading">
+        <div>
+            <h2>Customers Management</h2>
+            <p>Manage your customer records and contact details.</p>
+        </div>
+
+        <button class="primary-btn" id="addCustomerBtn">
+            + Add Customer
+        </button>
+    </div>
+
+    <div class="management-stats">
+        <div class="stat-card">
+            <span>Total Customers</span>
+            <h3 id="customerTotal">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>New Customers</span>
+            <h3 id="customerNew">0</h3>
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <div class="panel-header">
+            <h3>Customer Directory</h3>
+            <input
+                type="text"
+                id="customerSearch"
+                placeholder="Search customers..."
+            >
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Total Bookings</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customersTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- REPORTS & ANALYTICS PAGE -->
+<section class="management-page" id="reportsSection" hidden>
+
+    <div class="page-heading">
+        <div>
+            <h2>Reports & Analytics</h2>
+            <p>Monitor business performance and operational activity.</p>
+        </div>
+    </div>
+
+    <div class="management-stats">
+
+        <div class="stat-card">
+            <span>Total Revenue</span>
+            <h3 id="reportRevenue">Rs. 0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Completed Bookings</span>
+            <h3 id="reportCompleted">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending Bookings</span>
+            <h3 id="reportPending">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Cancelled Bookings</span>
+            <h3 id="reportCancelled">0</h3>
+        </div>
+
+    </div>
+
+    <div class="content-panel">
+        <div class="panel-header">
+            <h3>Booking Overview</h3>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking Status</th>
+                        <th>Total Bookings</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportBookingsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <div class="panel-header">
+            <h3>Fleet Overview</h3>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Registration</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportVehiclesTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <div class="panel-header">
+            <h3>Driver Overview</h3>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Driver</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportDriversTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- VEHICLES MANAGEMENT PAGE -->
+<section class="management-page" id="vehiclesSection" hidden>
+
+    <div class="page-heading">
+        <div>
+            <p class="welcome-text">CABFLOW MANAGEMENT</p>
+            <h1>Vehicles</h1>
+            <p>Manage your fleet and monitor vehicle availability.</p>
+        </div>
+        <button class="primary-btn" id="addVehicleBtn">+ Add Vehicle</button>
+    </div>
+
+    <div class="management-stats">
+        <div class="stat-card">
+            <span>Total Vehicles</span>
+            <h2 id="vehicleTotal">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Available</span>
+            <h2 id="vehicleAvailable">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>On Trip</span>
+            <h2 id="vehicleOnTrip">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Maintenance</span>
+            <h2 id="vehicleMaintenance">0</h2>
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <div class="panel-header">
+            <div>
+                <h2>Vehicle Directory</h2>
+                <p>View and manage registered vehicles.</p>
+            </div>
+
+            <input type="search" id="vehicleSearch"
+                placeholder="Search vehicles...">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>VEHICLE</th>
+                        <th>REGISTRATION</th>
+                        <th>CATEGORY</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vehiclesTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+
+            <section class="dashboard-intro">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here's what's happening with your cab operations today.</p>
+                </div>
+                <button class="primary-btn" id="addBookingBtn">+ New Booking</button>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Bookings</span>
+                        <div class="stat-icon purple">▤</div>
+                    </div>
+                    <h2 id="totalBookings">0</h2>
+                    <p>All recorded bookings</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available Vehicles</span>
+                        <div class="stat-icon green">▣</div>
+                    </div>
+                    <h2 id="availableVehicles">0</h2>
+                    <p>Vehicles ready for service</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Drivers</span>
+                        <div class="stat-icon blue">♙</div>
+                    </div>
+                    <h2 id="activeDrivers">0</h2>
+                    <p>Registered drivers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+                        <div class="stat-icon orange">₨</div>
+                    </div>
+                    <h2 id="totalRevenue">₨0</h2>
+                    <p>From completed trips</p>
+                </div>
+
+            </section>
+
+         
+<section class="content-panel" id="bookingsSection">
+    <div class="panel-header">
+        <div>
+            <h2>All Bookings</h2>
+            <p>Manage customer reservations and trip statuses.</p>
+        </div>
+        <button class="secondary-btn" id="backToDashboard">Dashboard</button>
+    </div>
+
+    <div class="booking-filters">
+        <input type="search" id="bookingSearch" placeholder="Search customer or booking ID...">
+
+        <select id="bookingStatusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>BOOKING ID</th>
+                    <th>CUSTOMER</th>
+                    <th>PICKUP</th>
+                    <th>DESTINATION</th>
+                    <th>DATE</th>
+                    <th>FARE</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody id="allBookingsTable"></tbody>
+        </table>
+    </div>
+</section>
+  
+
+<!-- NEW BOOKING MODAL -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="booking-modal">
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">CABFLOW MANAGEMENT</span>
+                <h2>Create New Booking</h2>
+                <p>Enter the details for a new customer reservation.</p>
+            </div>
+            <button class="close-modal" id="closeBookingModal">&times;</button>
+        </div>
+
+        <form id="bookingForm">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Pickup Location</label>
+                    <input type="text" id="pickupLocation" placeholder="Pickup address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" id="destinationLocation" placeholder="Destination address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Booking Date</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Fare (LKR)</label>
+                    <input type="number" id="bookingFare" placeholder="e.g. 2500" min="0" step="0.01" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelBooking">Cancel</button>
+                <button type="submit" class="primary-btn">Create Booking</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ADD DRIVER MODAL -->
+<div class="modal-overlay" id="driverModal">
+    <div class="booking-modal">
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">CABFLOW MANAGEMENT</span>
+                <h2>Register New Driver</h2>
+                <p>Add a driver to your transport fleet.</p>
+            </div>
+            <button class="close-modal" id="closeDriverModal">&times;</button>
+        </div>
+
+        <form id="driverForm">
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Full Name</label>
+                    <input type="text" id="driverName" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="driverPhone" placeholder="+94 77 123 4567" pattern="(\+94|0)7[0-9]{8}" title="Enter a valid Sri Lankan mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Driving Licence Number</label>
+                    <input type="text" id="driverLicence" placeholder="Enter licence number" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Driver Status</label>
+                    <select id="driverStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="On Trip">On Trip</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelDriver">Cancel</button>
+                <button type="submit" class="primary-btn">Register Driver</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ADD VEHICLE MODAL -->
+<div class="modal-overlay" id="vehicleModal">
+    <div class="booking-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">CABFLOW MANAGEMENT</span>
+                <h2>Register New Vehicle</h2>
+                <p>Add a vehicle to your transport fleet.</p>
+            </div>
+
+            <button class="close-modal" id="closeVehicleModal">&times;</button>
+        </div>
+
+        <form id="vehicleForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Vehicle Model</label>
+                    <input type="text" id="vehicleModel"
+                        placeholder="e.g. Toyota Prius" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" id="vehicleRegistration"
+                        placeholder="e.g. CAB-1234" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Category</label>
+                    <select id="vehicleCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Sedan">Sedan</option>
+                        <option value="Hatchback">Hatchback</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Van">Van</option>
+                        <option value="Luxury">Luxury</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Vehicle Status</label>
+                    <select id="vehicleStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="On Trip">On Trip</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn"
+                    id="cancelVehicle">Cancel</button>
+
+                <button type="submit" class="primary-btn">
+                    Register Vehicle
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+    
+<!-- ADD CUSTOMER MODAL -->
+<div class="modal-overlay" id="customerModal">
+    <div class="booking-modal">
+        <div class="modal-header">
+            <h2>Add New Customer</h2>
+            <button type="button" id="closeCustomerModal">&times;</button>
+        </div>
+
+        <form id="customerForm">
+            <div class="form-group">
+                <label for="newCustomerName">Customer Name</label>
+                <input type="text" id="newCustomerName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="newCustomerPhone">Phone Number</label>
+                <input type="tel" id="newCustomerPhone" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelCustomer">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-btn">
+                    Save Customer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+        </main>
+    </div>
+
+</body>
+</html>
